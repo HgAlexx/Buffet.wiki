@@ -1,4 +1,4 @@
-Welcome to the Buffet wiki!
+# Buffet Wiki
 
-[Custom macro](https://github.com/HgAlexx/Buffet/wiki/Custom-Macro:-howto)
+You can find help about [Custom Macro here](https://github.com/HgAlexx/Buffet/wiki/Custom-Macro:-howto)
 
