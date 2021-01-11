@@ -4,8 +4,14 @@ Start the source code with:
 
 `local bests, cache = ...`
 
-The variable _bests_ will contains the ids of the best items found in your bags at time of macro update.
-The variable _cache_ will contains the item cache with all the data about them.
+- The variable _bests_ will contains the ids of the best items found in your bags at time of macro update.
+- The variable _cache_ will contains the item cache with all the data about them.
+
+You can ommit cache if you don't need it:
+
+`local bests = ...`
+
+
 
 Here the available categories:
 
@@ -24,9 +30,10 @@ bests.healthPotion
 bests.manaPotion
 ```
 
-The code must return the full macro content:
+The code must return the full macro content, example:
 
-`return "/cast item:" .. bests.food`
+`return "#showtooltip\n/cast item:" .. (bests.food or 6948)`
+
 
 # Accessing cached itemData
 
@@ -53,6 +60,7 @@ if itemData then
 --    itemData.overTime
 end
 ```
+
 
 # Custom macro icon
 
