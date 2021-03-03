@@ -64,7 +64,7 @@ end
 return table.concat(content, "\n")
 ```
 
-## Best food, or best drink when in Arena
+## Best food, or best drink when in Arena (Retail only)
 
 ```
 local bests = ...
