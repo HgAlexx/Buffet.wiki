@@ -79,3 +79,19 @@ end
 
 return "#showtooltip\n/cast item:" .. bestfood
 ```
+
+## Bandage for Undead
+
+```
+local bests = ...
+
+local content = ""
+
+if bests.bandage then
+    content = "/castsequence reset=120 Cannibalize, " .. bests.bandage
+else
+    content = "/cast Cannibalize"
+end
+
+return "#showtooltip\n" .. content
+```
