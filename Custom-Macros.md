@@ -88,7 +88,7 @@ local bests = ...
 local content = ""
 
 if bests.bandage then
-    content = "/castsequence reset=120 Cannibalize, " .. bests.bandage
+    content = "/castsequence reset=120 Cannibalize, item:" .. bests.bandage
 else
     content = "/cast Cannibalize"
 end
