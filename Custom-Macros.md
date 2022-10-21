@@ -95,3 +95,42 @@ end
 
 return "#showtooltip\n" .. content
 ```
+
+## Dictatortvx Drinks for WotLK
+
+Will get _Conjured Mana Strudel_
+
+If not found:
+- if out of PvP map, will get _Honeymint Tea_ 
+- if in PvP map, will get _Star's Sorrow_
+
+If not found, will default to best available conjured drink
+
+If not found, will default to best available drink
+
+If not found, will default to hearthstone
+
+
+```
+local bests, cache = ...
+
+local itemConjuredManaStrudel = cache and cache[43523] or nil
+local itemHoneymintTea = cache and cache[33445] or nil
+local itemStarsSorrow = cache and cache[43236] or nil
+
+local isPVPMap = C_PvP.IsPVPMap()
+local body = nil
+
+if itemConjuredManaStrudel then
+  body = "#showtooltip\n/cast item:43523"
+elseif itemHoneymintTea and not isPVPMap then
+  body = "#showtooltip\n/cast item:33445"
+elseif itemStarsSorrow  and isPVPMap then
+  body = "#showtooltip\n/cast item:43236"
+else
+  local drink = bests.conjuredDrink or bests.drink or 6948
+  body = "#showtooltip\n/cast item:" .. (drink)
+end
+
+return  body
+```
