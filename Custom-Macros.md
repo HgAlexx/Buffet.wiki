@@ -119,6 +119,9 @@ local itemHoneymintTea = cache and cache[33445] or nil
 local itemStarsSorrow = cache and cache[43236] or nil
 
 local isPVPMap = C_PvP.IsPVPMap()
+-- for Arena specific use this instead
+-- local isPVPMap = IsActiveBattlefieldArena()
+
 local body = nil
 
 if itemConjuredManaStrudel then
