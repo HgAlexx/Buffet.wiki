@@ -142,10 +142,13 @@ return  body
 ```
 local bests, cache, availables = ...
 
+local id
 local items = availables.food
-local id = items[#items].itemId
+if items then
+  id = items[#items].itemId
+end
 
-return "#showtooltip\n/cast item:" .. id
+return "#showtooltip\n/cast item:" .. id or 6948
 ```
 
 ### drink
@@ -153,8 +156,11 @@ return "#showtooltip\n/cast item:" .. id
 ```
 local bests, cache, availables = ...
 
+local id
 local items = availables.drink
-local id = items[#items].itemId
+if items then
+  id = items[#items].itemId
+end
 
-return "#showtooltip\n/cast item:" .. id
+return "#showtooltip\n/cast item:" .. id or 6948
 ```
