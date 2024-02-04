@@ -2,32 +2,62 @@
 
 Start the source code with:
 
-`local bests, cache = ...`
+`local bests, cache, availables = ...`
 
 - The variable _bests_ will contains the ids of the best items found in your bags at time of macro update.
 - The variable _cache_ will contains the item cache with all the data about them.
+- The variable _availables_ will contains the all the ids of all available items found in your bags at time of macro update, sorted by value from high to low
 
-You can ommit cache if you don't need it:
+You can omit cache and/or availables if you don't need them:
 
 `local bests = ...`
 
+`local bests, cache = ...`
+
+`local bests, _, availables  = ...`
 
 
-Here the available categories:
+The _bests_ variable contains the following fields:
 
 ```
-bests.bandage
-bests.rune
-bests.conjuredFood
-bests.conjuredDrink
-bests.food
-bests.drink
-bests.wellFedFood
-bests.wellFedDrink
-bests.healthstone
-bests.manaGem
-bests.healthPotion
-bests.manaPotion
+int bests.bandage
+int bests.rune
+int bests.conjuredFood
+int bests.conjuredDrink
+int bests.food
+int bests.drink
+int bests.wellFedFood
+int bests.wellFedDrink
+int bests.healthstone
+int bests.manaGem
+int bests.healthPotion
+int bests.toxicPotion
+int bests.manaPotion
+```
+
+The _availables_ variable contains the following:
+
+```
+list<item> availables.bandage
+list<item> availables.rune
+list<item> availables.conjuredFood
+list<item> availables.conjuredDrink
+list<item> availables.food
+list<item> availables.drink
+list<item> availables.wellFedFood
+list<item> availables.wellFedDrink
+list<item> availables.healthstone
+list<item> availables.manaGem
+list<item> availables.healthPotion
+list<item> availables.toxicPotion
+list<item> availables.manaPotion
+```
+
+the type _item_ contains the following fields:
+```
+int item.itemId
+double item.value -- health or mana value
+int item.itemCount -- this is the number of item found in your bags
 ```
 
 The code must return the full macro content, example:
@@ -52,6 +82,7 @@ if itemData then
 --    itemData.isPct
 --    itemData.isFoodAndDrink
 --    itemData.isPotion
+--    itemData.isToxicPotion
 --    itemData.isBandage
 --    itemData.isRestricted
 --    itemData.isOverTime
