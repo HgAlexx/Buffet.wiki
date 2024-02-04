@@ -156,5 +156,5 @@ local items = availables.drink
 local id = items[#items].itemId
 
 -- Must return: body [, icon]
-return "#showtooltip\n/cast item:" .. drink, "INV_Misc_QuestionMark"
+return "#showtooltip\n/cast item:" .. id, "INV_Misc_QuestionMark"
 ```
