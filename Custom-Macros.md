@@ -134,3 +134,27 @@ end
 
 return  body
 ```
+
+## Worst food first
+
+```
+local bests, cache, availables = ...
+
+local items = availables.food
+local id = items[#items].itemId
+
+-- Must return: body [, icon]
+return "#showtooltip\n/cast item:" .. id, "INV_Misc_QuestionMark"
+```
+
+## Worst drink first
+
+```
+local bests, cache, availables = ...
+
+local items = availables.drink
+local id = items[#items].itemId
+
+-- Must return: body [, icon]
+return "#showtooltip\n/cast item:" .. drink, "INV_Misc_QuestionMark"
+```
