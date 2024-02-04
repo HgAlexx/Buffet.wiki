@@ -148,7 +148,7 @@ if items then
   id = items[#items].itemId
 end
 
-return "#showtooltip\n/cast item:" .. id or 6948
+return "#showtooltip\n/cast item:" .. (id or 6948)
 ```
 
 ### drink
@@ -162,5 +162,5 @@ if items then
   id = items[#items].itemId
 end
 
-return "#showtooltip\n/cast item:" .. id or 6948
+return "#showtooltip\n/cast item:" .. (id or 6948)
 ```
