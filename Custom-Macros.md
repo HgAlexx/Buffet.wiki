@@ -135,7 +135,9 @@ end
 return  body
 ```
 
-## Worst food first
+## Worst item first
+
+### food
 
 ```
 local bests, cache, availables = ...
@@ -146,7 +148,7 @@ local id = items[#items].itemId
 return "#showtooltip\n/cast item:" .. id
 ```
 
-## Worst drink first
+### drink
 
 ```
 local bests, cache, availables = ...
