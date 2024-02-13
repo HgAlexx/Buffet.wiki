@@ -142,7 +142,7 @@ return  body
 ```
 local bests, cache, availables = ...
 
-local id
+local id = nil
 local items = availables.food
 if items then
   id = items[#items].itemId
@@ -156,7 +156,7 @@ return "#showtooltip\n/cast item:" .. (id or 6948)
 ```
 local bests, cache, availables = ...
 
-local id
+local id = nil
 local items = availables.drink
 if items then
   id = items[#items].itemId
