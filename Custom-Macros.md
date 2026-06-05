@@ -164,3 +164,33 @@ end
 
 return "#showtooltip\n/cast item:" .. (id or 6948)
 ```
+
+## Castsequence of best health consumable
+
+```
+local bests, cache = ...
+
+local hs = bests.healthstone
+local pot = bests.healthPotion
+local content = ""
+
+if hs and pot then
+  local hsData = cache and cache[hs] or nil
+  local potData = cache and cache[pot] or nil
+
+  if hsData.health >= potData.health then
+    content = "/castsequence reset=120 item:" .. hs .. ", item:" .. pot
+  else
+    content = "/castsequence reset=120 item:" .. pot .. ", item:" .. hs
+  end
+elseif hs then
+  content = "/cast item:" .. hs
+elseif pot then
+  content = "/cast item:" .. pot
+else
+  content = "/cast item:6948"
+end
+
+return "#showtooltip\n" .. content
+```
+
