@@ -64,6 +64,37 @@ end
 return table.concat(content, "\n")
 ```
 
+## Both Food and Drink, with default to hearthstone
+
+```
+local bests = ...
+
+local bestfood = bests.conjuredFood or bests.food
+local bestdrink = bests.conjuredDrink or bests.drink
+
+local body = ""
+
+if bestfood or bestdrink then
+    local content = {}
+    table.insert(content, "#showtooltip")
+
+    if bestfood then
+      table.insert(content, "/cast item:" .. bestfood)
+    end
+
+    if bestdrink and bestfood ~= bestdrink then
+      table.insert(content, "/cast item:" .. bestdrink)
+    end
+
+    body = table.concat(content, "\n")
+else
+    -- default to hearthstone
+    body = "#showtooltip\n/cast item:6948"
+end
+
+return body
+```
+
 ## Best food, or best drink when in Arena (Retail only)
 
 ```
