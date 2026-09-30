@@ -95,6 +95,61 @@ end
 return body
 ```
 
+## Both Food and Drink, including WellFed, with default to hearthstone
+
+```
+local bests, cache = ...
+
+local wellFedFood = bests.wellFedFood and cache and cache[bests.wellFedFood] or nil
+local wellFedDrink = bests.wellFedDrink and cache and cache[bests.wellFedDrink] or nil
+local food = bests.food and cache and cache[bests.food] or nil
+local drink = bests.drink and cache and cache[bests.drink] or nil
+
+local highFood = nil
+if wellFedFood and food and (wellFedFood.health >= food.health) then
+    highFood = wellFedFood.itemId
+elseif wellFedFood and not food then
+    highFood = wellFedFood.itemId
+elseif not wellFedFood and food then
+    highFood = food.itemId
+end
+
+local highDrink = nil
+if wellFedDrink and drink and (wellFedDrink.health >= drink.health) then
+    highDrink = wellFedDrink.itemId
+elseif wellFedDrink and not drink then
+    highDrink = wellFedDrink.itemId
+elseif not wellFedDrink and drink then
+    highDrink = drink.itemId
+end
+
+local bestFood = bests.conjuredFood or highFood
+local bestDrink = bests.conjuredDrink or highDrink
+
+local body = ""
+
+if bestFood or bestDrink then
+    local content = {}
+    table.insert(content, "#showtooltip")
+
+    if bestFood then
+        table.insert(content, "/cast item:" .. bestFood)
+    end
+
+    if bestDrink and bestFood ~= bestDrink then
+        table.insert(content, "/cast item:" .. bestDrink)
+    end
+
+    body = table.concat(content, "\n")
+else
+    -- default to hearthstone
+    body = "#showtooltip\n/cast item:6948"
+end
+
+return body
+```
+
+
 ## Best food, or best drink when in Arena (Retail only)
 
 ```
