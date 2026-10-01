@@ -115,7 +115,7 @@ elseif not wellFedFood and food then
 end
 
 local highDrink = nil
-if wellFedDrink and drink and (wellFedDrink.health >= drink.health) then
+if wellFedDrink and drink and (wellFedDrink.mana >= drink.mana) then
     highDrink = wellFedDrink.itemId
 elseif wellFedDrink and not drink then
     highDrink = wellFedDrink.itemId
